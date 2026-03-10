@@ -14,10 +14,18 @@ class Menu:
         self.items = []
 
     def add_item(self, item):
-        pass
+        self.items.append(item)
 
     def filter_by_category(self, category):
-        pass
+        return [item for item in self.items if item.category == category]
+
+    def sort_by(self, key="price"):
+        if key == "price":
+            return sorted(self.items, key=lambda item: item.price)
+        elif key == "popularity":
+            return sorted(self.items, key=lambda item: item.popularity_rating, reverse=True)
+        else:
+            raise ValueError(f"Invalid sort key '{key}'. Use 'price' or 'popularity'.")
 
 
 class Customer:
@@ -26,10 +34,10 @@ class Customer:
         self.purchase_history = []
 
     def add_order(self, order):
-        pass
+        self.purchase_history.append(order)
 
     def is_real_user(self):
-        pass
+        return bool(self.name)
 
 
 class Order:
@@ -37,7 +45,7 @@ class Order:
         self.selected_items = []
 
     def add_item(self, item):
-        pass
+        self.selected_items.append(item)
 
     def compute_total(self):
-        pass
+        return sum(item.price for item in self.selected_items)
